@@ -1,0 +1,130 @@
+The Problem
+Workflow
+Capabilities
+Roles
+Staff Login
+CLINICAL REFERRAL COORDINATION
+Coordinate patient referrals across facilities.
+
+Sahay connects primary care facilities with district hospitals to ensure timely, safe, and transparent patient handoffs. No blind dispatching, no lost clinical context.
+
+Open Staff Portal
+PATIENT CONTEXT
+ORIGIN FACILITY
+ACTIVE HANDOFF
+DESTINATION
+The operational challenge of rural healthcare coordination.
+
+In distributed healthcare networks, patient referrals often suffer from fragmentation. When a frontline health worker issues a paper referral slip, digital continuity ends.
+
+Destination facilities receive patients without prior clinical context or advance notification. Patients may arrive at facilities lacking the required specialist capacity, resulting in delays, redirection, and loss of critical time.
+
+Sahay replaces informal, disconnected referral mechanisms with an explicit, trackable state machine, ensuring every patient transition is accounted for.
+
+1
+Loss of Clinical Context
+
+Paper records degrade or are lost in transit, forcing destination staff to reassess from zero.
+
+2
+Blind Dispatching
+
+Patients are sent to facilities without confirmation of bed availability or operational capability.
+
+3
+Broken Follow-up
+
+Originating clinics rarely receive outcome or discharge information for community follow-up.
+
+How Sahay Works
+
+A structured, chronological approach to patient handoffs.
+
+01
+Assess
+
+Capture structured patient vitals and clinical danger signs.
+
+02
+Route
+
+Identify an appropriate destination facility.
+
+03
+Refer
+
+Create and dispatch the handoff with full clinical context.
+
+04
+Handoff
+
+Destination staff review, accept, or safely redirect.
+
+05
+Follow Through
+
+Maintain visibility across the entire referral lifecycle.
+
+Core Capabilities
+
+Operational tools designed strictly for healthcare referral management.
+
+Clinical Assessment
+
+Standardized intake forms capturing specific vitals and danger signs for precise urgency calculation.
+
+Referral Coordination
+
+Explicit state tracking (Sent, Accepted, Redirected) ensuring accountability at every step.
+
+Facility Routing
+
+Directory-based selection allowing frontline workers to route patients to the correct tier of care.
+
+Clinical Context
+
+Transmission of structured clinical data so receiving doctors can prepare before the patient arrives.
+
+Handoff Tracking
+
+A chronological timeline of operational events, recording exactly when and by whom decisions are made.
+
+Follow-up Visibility
+
+Originating facilities maintain access to the status of their referred patients for community continuity.
+
+Designed with reference to established standards.
+
+Sahay's data structures and workflows are designed with reference to clinical guidelines including WHO IMNCI and the Indian Public Health Standards (IPHS). Architecture accommodates future interoperability with ABDM and FHIR standards.
+
+Note: Sahay is a technical coordination tool, not a substitute for clinical judgment.
+Role-Based Value
+ORIGIN STAFF
+Community Clinics
+Capture structured clinical context
+Initiate tracked referrals
+Monitor handoff acceptance
+DESTINATION STAFF
+Hospitals & FRUs
+Receive incoming referrals in real-time
+Review clinical payload before arrival
+Explicitly Accept, Redirect, or Decline
+ADMINISTRATORS
+Supervisors
+District-wide coordination oversight
+Ensure protocol adherence
+Audit referral timelines
+
+Clinical referral coordination infrastructure for public health systems.
+
+Product
+Staff Login
+Origin Workspace
+Destination Desk
+System
+Internal Documentation
+Technical Architecture
+
+© 2026 Sahay Health Systems.
+
+Clinical Operations Platform

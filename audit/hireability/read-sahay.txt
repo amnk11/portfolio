@@ -1,0 +1,57 @@
+Selected work
+Contact Aman
+Sahay
+
+Has the server saved this referral? Has the receiving clinic acknowledged it? A referral can be synced and still be waiting for someone to act.
+
+Visit Sahay
+GitHub
+From the phone to the facility
+Offline
+
+The Next.js app saves the handoff and a pending mutation in IndexedDB using Dexie. A client mutation ID links them. The service worker keeps API responses out of its cache.
+
+Local storage schema
+Back online
+
+The browser sends patient and handoff creation requests in batches to Express. The server takes the facility from the session and returns a result for each mutation.
+
+Batch processing
+What comes back to the phone?
+Applied or duplicate
+Mark the local record as synced.
+Conflict
+Flag the disagreement for review.
+Rejected
+Mark the write as failed.
+Network failure
+Increase the delay between retries until the attempt limit.
+Sync engine
+Retry and conflict tests
+Enlarge
+Sahay referral review · Local demo data
+Who has the referral?
+
+Origin staff create referrals. Destination staff handle receiving actions. The standard routes check roles, while the batch endpoint requires a facility assignment. The server checks an idempotency key and writes the handoff, its event and an outbox job together using Drizzle and PostgreSQL.
+
+Role checks
+Handoff transaction
+
+A facility can acknowledge a referral and still need to redirect it. The domain module maps each allowed transition to an event. A closed handoff has no next state.
+
+Acknowledged → Redirected → Sent
+
+Explore all 12 referral states
+Transition rules
+Enlarge
+Sahay referral dashboard · Local demo data
+Dispatched, still waiting
+
+The dashboard shows a dispatched referral. The receiving facility has yet to acknowledge it. The worker simulates SMS delivery, so an outbox record only proves that a message was queued.
+
+The web app runs on Vercel. The repository includes migrations, a staging workflow and tests for authorization, state changes, duplicates and the browser queue.
+
+I’d test the distinction between sync and acknowledgment with staff and build a comparison view for conflicting edits after long periods offline.
+
+All projects
+Contact Aman

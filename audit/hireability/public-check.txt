@@ -1,0 +1,5 @@
+404 https://sahaycare.vercel.app/sw.js
+404 https://amnk11.vercel.app/resume
+404 https://amnk11.vercel.app/projects/sahay
+404 https://amnk11.vercel.app/projects/riven
+200 https://www.rivenforms.in/

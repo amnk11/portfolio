@@ -1,0 +1,45 @@
+import { Riven, Sahay } from "@/components/Studies";
+import Link from "next/link";
+import { projects } from "@/config/portfolio";
+
+import { Actions } from "@/components/Work";
+import { metadataFor } from "@/config/meta";
+import { ArrowLeft } from "lucide-react";
+import { notFound } from "next/navigation";
+export const dynamicParams = false;
+export const generateStaticParams = () =>
+  Object.keys(projects).map((slug) => ({ slug }));
+type Props = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const p = projects[slug];
+  if (!p) notFound();
+  return metadataFor(p.name + " | Aman Kumar", p.intro, "/projects/" + slug);
+}
+export default async function Study({ params }: Props) {
+  const { slug } = await params;
+  const p = projects[slug];
+  if (!p) notFound();
+  return (
+    <main className="wrap study">
+      <nav aria-label="Project navigation">
+        <Link href="/#work">
+          <ArrowLeft /> Selected work
+        </Link>
+        <Link href="/#contact">Contact Aman</Link>
+      </nav>
+      <header>
+        <h1>{p.name}</h1>
+        <p className="big">{p.lead}</p>
+        <Actions project={p} />
+      </header>
+      {slug === "riven" ? <Riven /> : <Sahay />}
+      <nav aria-label="After the case study">
+        <Link href="/#work">
+          <ArrowLeft /> All projects
+        </Link>
+        <Link href="/#contact">Contact Aman</Link>
+      </nav>
+    </main>
+  );
+}

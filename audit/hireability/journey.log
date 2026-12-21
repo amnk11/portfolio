@@ -1,0 +1,33 @@
+home390 200
+riven390 200
+sahay390 200
+resume390 200
+states 12
+case 390 { x: 21.453125, y: 319.90625, width: 135.015625, height: 50 }
+resume1440 200
+riven1440 200
+sahay1440 200
+contact 390 { x: 21.453125, y: 574.90625, width: 300.375, height: 44 }
+states 12
+care390 200
+home1440 200
+forms 390 page.goto: Timeout 9000ms exceeded.
+Call log:
+[2m  - navigating to "https://www.rivenforms.in/", waiting until "domcontentloaded"[22m
+
+case 1440 { x: 591.84375, y: 300.34375, width: 159.28125, height: 50 }
+contact 1440 { x: 79.203125, y: 551.59375, width: 853.140625, height: 86.75 }
+forms 1440 page.goto: Timeout 9000ms exceeded.
+Call log:
+[2m  - navigating to "https://www.rivenforms.in/", waiting until "domcontentloaded"[22m
+
+portal https://sahaycare.vercel.app/login Clinical Operations & Referral Network
+
+Staff Email
+Password
+Sign In
+care1440 200
+care 1440 locator.click: Timeout 9000ms exceeded.
+Call log:
+[2m  - waiting for getByText('Open Staff Portal', { exact: true }).first()[22m
+[2m    - locator resolved to <a href="/login" class="inline-flex items-center gap-2 px-6 py-3 text

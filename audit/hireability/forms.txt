@@ -1,0 +1,111 @@
+Skip to content
+Riven
+Builder
+Features
+Templates
+Integrations
+Compare
+Switch to dark mode
+Sign in
+Get started
+Let answers
+shape the form.
+
+Riven is a visual form builder. Drag fields into place, branch on answers, and embed the finished form on your site.
+
+Create a form
+Try the builder
+Form studio
+/
+Project inquiry
+Question flow
+Appearance
+Landscape
+Sketch
+Neo
+Layout
+Step by step
+Classic
+Fields
+Contact name
+
+Click to add, or drag onto the form.
+
+Fieldwork Studio
+Project inquiry
+01 / 02
+What are we making?
+Identity
+Website
+Continue
+One question.
+Two paths.
+
+In the editor, drag fields into order. Switch to Flow Builder to connect each answer to the question it unlocks.
+
+Choose Website or Identity here. Edit the follow-up, then try that path in the form above.
+
+Answer this question
+Flow
+Fields
+Apply rule
+What are we making?
+Identity
+What should the brand feel like?
+Website
+What should the site help people do?
+Identity follow-up: What should the brand feel like?
+Edit question
+Your form,
+on your site.
+
+Preview both paths before you publish. Share a direct link or paste the iframe into your site. Try your inquiry to see how it fits inside a studio’s contact page.
+
+Open site preview
+Integration guides
+Fieldwork Studio
+Inquiries
+Work with us.
+Project inquiry
+From answer
+to brief.
+
+Search submissions in your workspace, open a response to read the details, or export the results as CSV, Excel or JSON.
+
+This sample uses your answers from the preview. They stay in this tab.
+
+Try your own answer
+Project inquiry
+Response preview
+What are we making?
+Identity
+What should the brand feel like?
+Awaiting your answer
+Download example brief
+Start with a working form.
+
+Choose a starting point and make it yours in the builder.
+
+Client inquiries
+Customer feedback
+Event registration
+Common questions
+How do I build a form?
+What fields can I add?
+Can I change how people move through the form?
+What happens when I create this draft?
+Can I ask different questions based on an answer?
+How do people access my published form?
+Make this inquiry yours.
+Create this draft
+Keep your questions, layout and rules. Sample answers stay out of the draft.
+Riven
+Builder
+Features
+Templates
+Integrations
+Compare
+Security
+Privacy
+Terms
+Contact

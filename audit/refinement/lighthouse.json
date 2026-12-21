@@ -1,0 +1,13 @@
+{
+  "version": "13.9.1",
+  "mode": "mobile",
+  "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "lcp": 1429,
+  "cls": 0,
+  "tbt": 0
+}

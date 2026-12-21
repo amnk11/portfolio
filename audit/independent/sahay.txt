@@ -1,0 +1,57 @@
+Selected work
+Contact Aman
+
+OFFLINE-FIRST REFERRAL COORDINATION
+
+Sahay
+
+The hard part of a referral is knowing who has it. I worked on the path from a locally saved handoff to a shared record, keeping network status separate from the decisions made by each facility.
+
+Visit Sahay
+GitHub
+SAHAY REFERRAL REVIEW · LOCAL DEMO DATA
+System design
+Dexie / IndexedDB
+Sync batch
+Express service
+PostgreSQL + outbox
+
+Offline creation · The API returns a result for each mutation so the browser can reconcile local records.
+
+Explore all 12 referral states
+SAHAY REFERRAL DASHBOARD · LOCAL DEMO DATA
+Save locally first
+
+The Next.js app uses Dexie to store handoffs and pending mutations in IndexedDB. A client mutation ID links the two. The service worker uses a network-only rule for API requests, keeping API responses out of its cache.
+
+View implementation
+Reconnect without guessing
+
+The sync engine batches patient and handoff creation. Applied and duplicate results count as synced. Conflicts stay visible, rejected writes fail, and retryable network errors back off exponentially up to a limit.
+
+View implementation
+Define 12 legal states
+
+A draft can be sent, then acknowledged. From there the facility can accept, decline or redirect. A redirected referral can be sent again. The domain module maps each legal move to an event and gives closed records no outgoing transitions.
+
+View implementation
+Check who can act
+
+The standard handoff routes require a session. Origin staff create referrals and destination staff handle receiving actions. The batch endpoint separately requires a facility assignment and takes that identity from the session.
+
+View implementation
+Keep a record of the handoff
+
+The Drizzle service checks an idempotency key for repeat requests. It writes the handoff, event and outbox work together in PostgreSQL. The worker simulates SMS delivery, so an outbox entry is evidence of intent only.
+
+View implementation
+Reliability
+
+The tests exercise state transitions, authorization, duplicate requests and the browser queue. The public web app runs on Vercel. The repository includes SQL migrations and a staging workflow. This is a software project with simulated messaging.
+
+What I’d change
+
+A synced referral can still be waiting for acknowledgment. I’d test that distinction with staff and build a comparison view for resolving conflicting edits after long periods offline.
+
+All projects
+Contact Aman

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { metadataFor } from "@/config/meta";
 import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
@@ -17,29 +17,11 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-export const metadata: Metadata = {
-  title: "Aman — Full-Stack Developer & Product Engineer",
-  description:
-    "Editorial portfolio of Aman, a full-stack developer based in India. Designing and engineering production-ready web applications, APIs, and digital experiences.",
-  keywords: [
-    "Aman",
-    "Full-Stack Developer",
-    "Software Engineer",
-    "React",
-    "Next.js",
-    "Node.js",
-    "TypeScript",
-    "Portfolio",
-    "India",
-  ],
-  openGraph: {
-    title: "Aman — Full-Stack Developer & Product Engineer",
-    description:
-      "Designing and building high-converting, modern digital products for startups and growing businesses.",
-    type: "website",
-  },
-};
-
+export const metadata = metadataFor(
+  "Aman Kumar | Full-Stack Developer",
+  "Explore Riven, Sahay and Aman Kumar’s engineering work on form builders, offline systems and web APIs.",
+  "/",
+);
 export default function RootLayout({
   children,
 }: {
@@ -48,13 +30,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakarta.variable} ${instrumentSerif.variable} dark scroll-smooth antialiased`}
+      className={plusJakarta.variable + " " + instrumentSerif.variable}
     >
-      <body className="min-h-screen bg-[#08080a] text-[#f4f4f5] font-sans selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
-
-

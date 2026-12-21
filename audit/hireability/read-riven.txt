@@ -1,0 +1,57 @@
+Selected work
+Contact Aman
+Riven
+
+A client who only needs a logo shouldn’t have to answer questions about a website. In Riven, that rule has to hold twice. The editor defines the route and the server checks the answers.
+
+Visit Riven
+GitHub
+Enlarge
+Riven form builder · Local demo data
+Drawing the route
+
+I built a drag-and-drop editor and a flow canvas. A designer can reorder fields, connect questions and see whether edits are still saving or have failed. In conversational mode, each answer determines which question appears next.
+
+Open the editor code
+Checking the answers
+
+The submission service loads fields in order, removes hidden questions and follows forward jumps in conversational mode. Only then can it tell which required answers are missing.
+
+Read the answer validator
+One response, two requests
+
+What if the database saved the response but the browser never received the confirmation?
+
+First request
+
+The Express API receives answers and an attempt ID. The service checks that the form is published and locks the form and attempt pair in PostgreSQL.
+
+Database commit
+
+Drizzle saves the response and a delivery record for each active integration in one transaction. The same transaction checks uploaded files against their form and field before claiming them.
+
+Retry with the same ID
+
+The second request waits for the lock if necessary, finds the existing response and returns its ID. This protection depends on the client reusing the attempt ID.
+
+After commit · pg-boss
+
+A separate worker handles deliveries. If it stops, the database still records what needs sending. A saved response alone cannot tell the creator whether a delivery succeeded.
+
+Inspect the transaction
+Worker scheduling
+Duplicate submission tests
+Enlarge
+Riven dashboard · Local demo data
+Who can see a response?
+
+The Next.js workspace lets creators review submissions. Express builds the tRPC context from a Better Auth session. Before returning results, the service checks form ownership.
+
+Session context
+
+The deployment guide separates the web app, API and persistent worker. Drizzle migrations track changes to the PostgreSQL schema shared by the backend processes. Integration tests cover private forms, skipped questions and concurrent writes.
+
+I’d give creators a delivery history for each response and let them retry just the destination that failed.
+
+All projects
+Contact Aman

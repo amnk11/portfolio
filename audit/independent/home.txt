@@ -1,0 +1,102 @@
+Skip to work
+Aman Kumar
+Work
+Experience
+About
+GitHub
+Contact
+
+[ FULL-STACK DEVELOPER ]
+
+Aman*
+Kumar
+
+I build full-stack web apps, including a visual form builder and an offline referral system.
+
+Explore work
+View résumé
+Selected work
+RIVEN FORM BUILDER · LOCAL DEMO DATA
+
+VISUAL FORM BUILDER
+
+Riven
+
+Build a form by dragging questions into place. Branch on an answer, publish a link and review responses in one workspace.
+
+I built the editor, the submission API and the background worker that delivers responses to integrations.
+
+Case study
+Visit Riven
+GitHub
+SAHAY REFERRAL REVIEW · LOCAL DEMO DATA
+
+OFFLINE-FIRST REFERRAL COORDINATION
+
+Sahay
+
+A clinic can record a referral without a connection. Once it syncs, the receiving facility can acknowledge it and track what happens next.
+
+A 12-state workflow tracks each handoff, including redirections and follow-ups.
+
+Case study
+Visit Sahay
+GitHub
+
+BACKEND STUDY
+
+Authentication API
+
+An Express and MongoDB study of what happens to a session at login, refresh and logout.
+
+Case study
+GitHub
+Experience
+
+DEC 2025 – JAN 2026
+
+Bret Innovation
+Full-Stack Developer Intern
+
+I built React views for the Brand and Retail dashboards, including campaign filters, sales charts and customer analytics. I also developed REST endpoints with Node.js and Express and connected them to the dashboards.
+
+Technical expertise
+Frontend
+React, Next.js, TypeScript, Tailwind CSS
+RIVEN’S VISUAL EDITOR
+Backend
+Node.js, Express, tRPC, REST APIs
+RIVEN’S SUBMISSION API
+Data
+PostgreSQL, Drizzle ORM, IndexedDB, Dexie
+SAHAY’S OFFLINE QUEUE
+Engineering
+API design, database design, testing, debugging
+SAHAY’S SYNC TESTS
+Identity
+MongoDB, Mongoose, authentication, authorization
+JWT SESSION LIFECYCLE
+Tooling
+Git, GitHub Actions, Docker
+RIVEN’S LOCAL SETUP
+About me
+
+I’m Aman Kumar, an electrical engineering student in India who builds software.
+
+I like following a small interaction all the way through a system. When someone presses Submit twice, for instance, what should the database remember? That question shaped how I built Riven.
+
+EDUCATION
+
+B.Tech in Electrical Engineering, Purnea College of Engineering, 2024–2028
+
+OPEN TO PROJECTS AND FELLOWSHIPS
+
+Get in touch
+
+Hiring for an engineering role or planning a product? Send me a brief or a job description.
+
+amankrdev28@gmail.com
+Aman Kumar
+GitHub
+LinkedIn
+Top

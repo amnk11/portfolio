@@ -1,0 +1,96 @@
+Skip to work
+Aman Kumar
+Work
+Experience
+Skills
+About
+GitHub
+Contact
+
+FULL-STACK DEVELOPER
+
+Aman*
+Kumar
+
+I built Riven for forms that adapt to each answer and Sahay for clinics that need to record referrals offline.
+
+Explore work
+View résumé
+Selected work
+Riven
+
+One answer can change the next question. I built the drag-and-drop form editor, submission API and background delivery worker.
+
+Case study
+Visit Riven
+GitHub
+Enlarge
+Riven form builder · Local demo data
+
+When someone presses Submit twice, what should the database remember?
+
+How I handle retries
+Sahay
+
+A clinic can record a referral offline. Once it syncs, the receiving team can acknowledge, accept or redirect it. I worked on keeping those decisions separate from network status.
+
+Case study
+Visit Sahay
+GitHub
+Enlarge
+Sahay referral review · Local demo data
+Experience
+AI Coding Evaluator
+
+DataAnnotation · Independent Contractor
+
+2026
+
+Reviewed AI-generated code and multi-step coding agent solutions in real repositories for correctness, edge cases and regression risks.
+Reproduced defects and ran test suites in isolated Docker and Linux environments to verify proposed fixes.
+Compared model responses and documented feedback on debugging, maintainability and test effectiveness.
+Full-Stack Developer Trainee
+
+Bret Innovation
+
+Dec 2025 – Jan 2026
+
+Built reusable React components for the Brand and Retail dashboards, including campaign filters, sales charts and customer analytics.
+Developed Express REST endpoints, integrated them with the frontend and debugged issues across both layers.
+Skills
+Frontend
+React, Next.js, TypeScript, Tailwind CSS
+Riven editor
+Backend
+Node.js, Express, REST APIs, tRPC
+API routes
+Databases
+PostgreSQL, Drizzle ORM, MongoDB
+Submission service
+Access control
+Authentication, authorization, role checks
+Sahay permissions
+Offline systems
+IndexedDB, Dexie, sync queues and retries
+Sync engine
+Testing and tools
+Vitest, Playwright, Git, Docker, GitHub Actions
+Sahay sync tests
+About me
+
+B.Tech in Electrical Engineering, Purnea College of Engineering, 2024–2028
+
+I like following a small interaction all the way through a system.
+
+In Riven, the second click on Submit took me from the form to a database lock. In Sahay, I had to distinguish a referral saved on a phone from one a clinic had actually seen.
+
+View my résumé →
+Contact
+
+I’m open to development projects and fellowships. Send me the role or the problem you’re working on.
+
+amankrdev28@gmail.com
+GitHub
+LinkedIn
+Aman Kumar
+Top

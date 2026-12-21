@@ -1,0 +1,209 @@
+ABOUT
+PROCESS
+WORK
+CONTACT
+OPEN FOR NEW PROJECTS & FELLOWSHIPS
+
+[ FULL-STACK DEVELOPER & PRODUCT ENGINEER ]
+
+Aman*
+
+Designing and engineering high-converting digital products and modern web platforms for startups and scaling businesses.
+
+Get in touch
+BASED IN INDIA — AVAILABLE WORLDWIDE
+I'm Aman — a full-stack developer who designs and builds modern digital products, from high-converting interfaces to production-ready backend infrastructure.
+
+No agencies. No handoffs. Just one software engineer who takes your idea from initial wireframe to a deployed, high-performing live product.
+
+100%
+
+End-to-End Ownership
+
+Modern
+
+React & Next.js Architecture
+
+Fast
+
+Performance & SEO Optimized
+
+TECHNICAL MATRIX
+Capabilities & technologies.
+
+Modern languages, frameworks, and developer tools powering resilient applications.
+
+Frontend Architecture
+[7]
+React
+Next.js
+TypeScript
+JavaScript
+Tailwind CSS
+HTML
+CSS
+PROD READY
+100% EXECUTABLE
+Backend & Systems
+[7]
+Node.js
+Express.js
+PostgreSQL
+MongoDB
+tRPC
+Zod
+Drizzle ORM
+PROD READY
+100% EXECUTABLE
+DevOps & Tooling
+[6]
+Git
+GitHub
+Docker
+REST APIs
+OpenID Connect
+JWT
+PROD READY
+100% EXECUTABLE
+
+// COMPLETE STACK OVERVIEW
+
+HTML
+CSS
+JavaScript
+TypeScript
+React
+Next.js
+Node.js
+Express.js
+MongoDB
+PostgreSQL
+Tailwind CSS
+Git
+Docker
+Zod
+tRPC
+Drizzle
+GitHub
+JOURNEY & ROLES
+Work & experience.
+
+Building production-grade web systems and delivering impactful software.
+
+Full Stack Developer Intern
+
+Bret Innovation
+
+Dec 2025 — Jan 2026
+
+Built responsive web applications and dashboards using React.js, developed RESTful APIs with Node.js and Express.js, and integrated frontend features with backend services. Implemented Brand and Retail dashboards with campaign filters, sales and growth charts, and customer insights.
+
+React.js
+Node.js
+Express.js
+REST APIs
+// building for real-world use
+ENGINEERING DISCIPLINE
+Design to ship. I own it all.
+01 // PERFORMANCE & CONVERSION
+Built to perform
+
+High-quality interfaces engineered for speed, responsiveness, usability, and real-world conversion.
+
+02 // CRAFTSMANSHIP & DESIGN
+Design & code, unified
+
+From high-fidelity UI concepts to production code, keeping design aesthetic and code architecture tightly connected.
+
+03 // FULL-STACK SYSTEM
+Full-stack execution
+
+Frontend, backend APIs, authentication, databases, and continuous deployment — delivered as one cohesive system.
+
+FEATURED BUILD SHOWCASE
+Selected work.
+
+Digital products built with intent. Crafted with speed. Engineered for scale.
+
+Full Stack / Web App
+TypeScript
+Next.js 16
+React 19
+Tailwind CSS 4
+Radix UI
+dnd-kit
+React Flow
+React Hook Form
+Zod
+Express 5
+tRPC 11
+PostgreSQL
+Drizzle ORM
+Better Auth
+Riven
+
+A full stack form builder for creating customizable forms with authentication, dynamic fields, validation, and a modern dashboard experience.
+
+Source Code
+Details
+Authentication / Backend
+Node.js
+TypeScript
+PostgreSQL
+Drizzle ORM
+Auth System
+
+Robust authentication and authorization system with JWT, refresh tokens, role-based access control, password hashing, and secure session management.
+
+Source Code
+Details
+Product / E-commerce
+React
+Node.js
+MongoDB
+Express
+Savorly
+
+A full stack food ordering application built with the MERN stack featuring authentication, product management, and a responsive user interface.
+
+Source Code
+Details
+More open-source projects are currently being built & shipped
+TRANSPARENCY & DETAILS
+Frequently asked inquiries.
+
+Clear answers. Zero surprises.
+
+What kind of projects do you work on?
+I specialize in building full-stack web applications, SaaS MVPs, modern marketing platforms, API services, and custom digital products designed for high conversion, performance, and long-term scalability.
+What technologies do you use?
+Can you build both frontend and backend?
+How long does a typical project take?
+Do you work with startups and individual founders?
+Do you provide ongoing support?
+AVAILABLE FOR NEW FELLOWSHIPS & PROJECTS
+Have something worth building?
+
+Let's discuss your vision and engineer a fast, polished, production-ready product.
+
+Send an email
+Copy email address
+amankrdev28@gmail.com
+github.com/amnk11
+linkedin.com/in/kumaraman17
+Aman*
+
+Full-stack developer & product engineer building high-performance web applications and digital experiences.
+
+LOCATION & TIME
+
+India IST
+
+CONNECT
+Email
+GitHub
+LinkedIn
+
+© 2026 Aman. All rights reserved.
+
+Crafted with intent & precision

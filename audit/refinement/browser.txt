@@ -1,0 +1,17 @@
+resume 1440 []
+authentication 1440 []
+sahay 1440 []
+riven 1440 []
+after 1440 []
+tab Skip to work
+http://localhost:3117/#work
+authentication 390 []
+resume 390 []
+riven 390 []
+sahay 390 []
+after 390 []
+authentication 768 []
+resume 768 []
+riven 768 []
+sahay 768 []
+after 768 []

@@ -1,0 +1,56 @@
+Selected work
+Contact Aman
+
+VISUAL FORM BUILDER
+
+Riven
+
+A designer asks for a project brief. A client who needs a logo shouldn’t have to answer questions about a website. I built Riven so the designer can define those paths visually and the server can check the answers against the same rules.
+
+Visit Riven
+GitHub
+RIVEN FORM BUILDER · LOCAL DEMO DATA
+System design
+Next.js editor & public form
+Express / tRPC
+PostgreSQL transaction
+pg-boss worker
+
+Submission path · The worker picks up integration work after the database commit.
+
+RIVEN DASHBOARD · LOCAL DEMO DATA
+Two ways to edit
+
+I built a classic field editor and a flow canvas for connecting questions. The editor keeps track of unsaved changes and surfaces save errors. The conversational renderer follows the respondent’s choices.
+
+View implementation
+Validate the path
+
+A required question can be irrelevant on one branch. The service reads ordered fields, filters hidden questions and follows forward jumps in conversational mode before enforcing required answers.
+
+View implementation
+Separate public and private reads
+
+The Express adapter builds a tRPC context from a Better Auth session. The submission service checks that a form is published before accepting answers and checks ownership when a creator requests results.
+
+View implementation
+Handle a second click
+
+When the client supplies an attempt ID, a PostgreSQL advisory lock serializes competing writes for that form and attempt. A retry can return the original submission ID. The same transaction checks uploaded files against their form and field before claiming them.
+
+View implementation
+Keep delivery recoverable
+
+I used Drizzle to write the response and a delivery record for each active integration in one transaction. A separate pg-boss worker handles background work. This closes the gap where a response could be saved without a record of what still needs sending.
+
+View implementation
+Reliability
+
+The integration suite covers unpublished forms, skipped questions, concurrent writes and duplicate attempts. The repository tracks SQL migrations alongside the schema. The deployment guide separates the Next.js site, Express API and persistent worker, with PostgreSQL shared by the backend processes.
+
+What I’d change
+
+A saved response and a successful delivery are different outcomes. I’d make that distinction clearer to creators with a per-response delivery timeline and a way to retry a failed destination.
+
+All projects
+Contact Aman

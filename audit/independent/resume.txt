@@ -1,0 +1,32 @@
+← Portfolio
+Download PDF ↓
+Aman Kumar
+Full-Stack Developer
+amankrdev28@gmail.com
+GitHub
+LinkedIn
+Experience
+Full-Stack Developer Intern · Bret Innovation · Dec 2025 – Jan 2026
+
+I built React views for the Brand and Retail dashboards, including campaign filters, sales charts and customer analytics. I also developed REST endpoints with Node.js and Express and connected them to the dashboards.
+
+Projects
+Riven · GitHub
+
+Build a form by dragging questions into place. Branch on an answer, publish a link and review responses in one workspace. A required question can be irrelevant on one branch. The service reads ordered fields, filters hidden questions and follows forward jumps in conversational mode before enforcing required answers.
+
+Sahay · GitHub
+
+A clinic can record a referral without a connection. Once it syncs, the receiving facility can acknowledge it and track what happens next. The sync engine batches patient and handoff creation. Applied and duplicate results count as synced. Conflicts stay visible, rejected writes fail, and retryable network errors back off exponentially up to a limit.
+
+Authentication API · GitHub
+
+An Express and MongoDB study of what happens to a session at login, refresh and logout. The service stores a SHA-256 digest of the refresh token on the user document. Renewal verifies the token, compares the digest and writes the replacement digest. A new login shares that same slot across devices.
+
+Skills
+
+React, Next.js, TypeScript, Tailwind CSS, Node.js, Express, tRPC, REST APIs, PostgreSQL, Drizzle ORM, IndexedDB, Dexie, API design, database design, testing, debugging, MongoDB, Mongoose, authentication, authorization, Git, GitHub Actions, Docker
+
+Education
+
+B.Tech in Electrical Engineering, Purnea College of Engineering, 2024–2028

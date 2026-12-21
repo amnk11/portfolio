@@ -1,0 +1,43 @@
+Selected work
+Contact Aman
+
+BACKEND STUDY
+
+Authentication API
+
+I built a small API to explore a concrete question. When someone logs out, which credentials stop working immediately?
+
+GitHub
+System design
+Verify credentials
+Issue JWT pair
+Compare refresh digest
+Replace stored digest
+
+Login and renewal · Logout clears the stored refresh digest.
+
+Account and password
+
+The Mongoose model hashes modified passwords with bcrypt at cost 12. Login checks the password and email verification status before issuing access and refresh tokens.
+
+View implementation
+One refresh slot
+
+The service stores a SHA-256 digest of the refresh token on the user document. Renewal verifies the token, compares the digest and writes the replacement digest. A new login shares that same slot across devices.
+
+View implementation
+Request boundaries
+
+Authentication middleware verifies a bearer token and looks up the user. A separate role guard checks an allowed list. The error helpers distinguish missing authentication from a forbidden action.
+
+View implementation
+Reliability
+
+Logout clears the refresh field. An issued access token can remain usable until expiry. I found no automated security suite in this revision.
+
+What I’d change
+
+I’d start with tests for expired credentials, logout and concurrent renewal. A separate session record per device would make it possible to sign out one device independently.
+
+All projects
+Contact Aman

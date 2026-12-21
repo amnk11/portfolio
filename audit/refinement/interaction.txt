@@ -1,0 +1,12 @@
+work 390 319.90625 369.90625 none
+work 320 319.90625 369.90625 none
+work 768 227.046875 277.046875 none
+axe 390 []
+axe 320 []
+axe 768 []
+work 1440 300.34375 350.34375 enter
+axe 1440 []
+passed 768 []
+passed 320 []
+passed 390 []
+passed 1440 []

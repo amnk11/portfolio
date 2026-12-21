@@ -1,0 +1,11 @@
+animation 0.55s cubic-bezier(0.16, 1, 0.3, 1) enter
+tap http://localhost:3114/_next/static/media/riven-builder.290uwtpdedoup.webp
+reduced none
+Experience http://localhost:3114/#experience 3920
+About http://localhost:3114/#about 5285
+Contact http://localhost:3114/#contact 5482
+Top http://localhost:3114/#top 9
+case http://localhost:3114/projects/riven
+back http://localhost:3114/#work 844
+pdf 200
+focus [ 'Skip to work', '3px solid rgb(67, 227, 174)' ]
