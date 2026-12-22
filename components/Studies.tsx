@@ -52,16 +52,22 @@ export function Riven() {
       <section id="retry">
         <h2>One response, two requests</h2>
         <p className="big">
-          What if the database saved the response but the browser never received
-          the confirmation?
+          A customer finishes a form and the browser times out. Can it try again
+          without queuing the same answer twice?
+        </p>
+        <p>Self-directed delivery example · Riven</p>
+        <p>
+          My acceptance check is simple. With one active Google Sheets
+          integration, submit the same completed form twice at once. Both calls
+          should return the same response ID and leave one delivery record.
         </p>
         <ol className="timeline">
           <li>
             <strong>First request</strong>
             <p>
-              The Express API receives answers and an attempt ID. The service
-              checks that the form is published and locks the form and attempt
-              pair in PostgreSQL.
+              The typed tRPC endpoint on Express receives answers and an attempt
+              ID. The service checks that the form is published and locks the
+              form and attempt pair in PostgreSQL.
             </p>
           </li>
           <li>
@@ -82,32 +88,68 @@ export function Riven() {
           </li>
         </ol>
         <div className="worker">
-          <strong>After commit · pg-boss</strong>
+          <strong>
+            Verified result · One response ID, one queued delivery
+          </strong>
           <p>
-            A separate worker handles deliveries. If it stops, the database
-            still records what needs sending. A saved response alone cannot tell
-            the creator whether a delivery succeeded.
+            The test passed with two concurrent requests. A new attempt ID
+            counts as a new submission. The test doesn’t establish how many rows
+            reach an external spreadsheet.
           </p>
+          <details>
+            <summary>Inspect the two assertions</summary>
+            <p>
+              Excerpt from the integration test at revision 3f568c3. This page
+              displays the recorded check and makes no calls to Riven.
+            </p>
+            <pre>
+              <code>{`const [a,b]=await Promise.all([service.submitForm(input),service.submitForm(input)]);
+expect(a.id).toBe(b.id);
+submissionId=a.id;
+expect(await db.select().from(integrationDeliveriesTable).where(eq(integrationDeliveriesTable.formSubmissionId,a.id))).toHaveLength(1);`}</code>
+            </pre>
+          </details>
         </div>
         <div className="sources">
+          <a
+            href={
+              projects.riven.repo +
+              "/blob/3f568c37f2fbc0078d77c0ef5fa3808d1ec31661/packages/services/qa/release.integration.ts#L142-L151"
+            }
+          >
+            Concurrent submission test <ArrowUpRight />
+          </a>
+          <a href="https://github.com/amnk11/riven/actions/runs/50648274831/job/156283748524">
+            Passing CI run <ArrowUpRight />
+          </a>
           <Form path="packages/services/form-submission/index.ts">
             Inspect the transaction
+          </Form>
+        </div>
+        <h3>What happens if Sheets is unavailable?</h3>
+        <p>
+          A pg-boss worker handles delivery separately. It can retry temporary
+          failures while the saved form stays available. For handover, keep the
+          same attempt ID on retries, run the worker alongside the API and check
+          the delivery status before resending anything.
+        </p>
+        <div className="sources">
+          <Form path="packages/services/integrations/engine.ts">
+            Delivery logic
           </Form>
           <Form path="packages/services/integrations/pgboss.ts">
             Worker scheduling
           </Form>
-          <Form path="packages/services/qa/release.integration.ts">
-            Duplicate submission tests
-          </Form>
+          <Form path="DEPLOYMENT.md">Release guide</Form>
         </div>
       </section>
       <Product slug="riven" dashboard />
       <section className="prose">
         <h2>Who can see a response?</h2>
         <p>
-          The Next.js workspace lets creators review submissions. Express builds
-          the tRPC context from a Better Auth session. Before returning results,
-          the service checks form ownership.
+          The service checks that the signed-in user owns the form before
+          returning results. Express uses the Better Auth session to identify
+          the user behind each tRPC request.
         </p>
         <Form path="packages/trpc/server/context.ts">Session context</Form>
         <p>
@@ -127,20 +169,21 @@ export function Riven() {
 export function Sahay() {
   return (
     <>
-      <section className="sync">
+      <section className="sync" id="sync">
         <h2>From the phone to the facility</h2>
         <div className="columns">
           <div>
-            <h3>Offline</h3>
+            <h3>Saved on the device</h3>
             <p>
               The Next.js app saves the handoff and a pending mutation in
-              IndexedDB using Dexie. A client mutation ID links them. The
-              service worker keeps API responses out of its cache.
+              IndexedDB using Dexie. A client mutation ID links them. Staff can
+              finish the entry while the receiving facility still has no record
+              of it.
             </p>
             <Care path="apps/web/lib/offline/db.ts">Local storage schema</Care>
           </div>
           <div>
-            <h3>Back online</h3>
+            <h3>Synchronized with the server</h3>
             <p>
               The browser sends patient and handoff creation requests in batches
               to Express. The server takes the facility from the session and
@@ -155,19 +198,27 @@ export function Sahay() {
         <dl>
           <div>
             <dt>Applied or duplicate</dt>
-            <dd>Mark the local record as synced.</dd>
+            <dd>
+              The server has the record. The receiving team may still need to
+              act.
+            </dd>
           </div>
           <div>
             <dt>Conflict</dt>
-            <dd>Flag the disagreement for review.</dd>
+            <dd>
+              The app flags conflicting changes for review. It does not merge
+              them.
+            </dd>
           </div>
           <div>
             <dt>Rejected</dt>
-            <dd>Mark the write as failed.</dd>
+            <dd>The phone marks the rejected change as failed.</dd>
           </div>
           <div>
             <dt>Network failure</dt>
-            <dd>Increase the delay between retries until the attempt limit.</dd>
+            <dd>
+              Each failure delays the next eligible attempt. Retries are capped.
+            </dd>
           </div>
         </dl>
         <div className="sources">
@@ -215,10 +266,12 @@ export function Sahay() {
           record only proves that a message was queued.
         </p>
         <p>
-          The web app runs on Vercel. The repository includes migrations, a
-          staging workflow and tests for authorization, state changes,
-          duplicates and the browser queue.
+          The public overview leads to staff sign-in. These screenshots show the
+          protected screens with local demo data. The Orion repository includes
+          tests for duplicate requests, conflicts and offline replay. Offline
+          restart on the public deployment remains unverified.
         </p>
+        <Care path="apps/web/e2e/offline.spec.ts">Browser replay test</Care>
         <p>
           I’d test the distinction between sync and acknowledgment with staff
           and build a comparison view for conflicting edits after long periods

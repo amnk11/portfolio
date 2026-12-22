@@ -19,7 +19,7 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata = metadataFor(
   "Aman Kumar | Full-Stack Developer",
-  "Explore Riven, Sahay and Aman Kumar’s engineering work on form builders, offline systems and web APIs.",
+  "Aman Kumar builds SaaS MVPs, dashboards and API integrations and fixes existing web apps. See engineering examples and discuss a remote project.",
   "/",
 );
 export default function RootLayout({

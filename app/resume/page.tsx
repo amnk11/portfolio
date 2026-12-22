@@ -9,7 +9,7 @@ import {
 import { metadataFor } from "@/config/meta";
 export const metadata = metadataFor(
   "Résumé | Aman Kumar",
-  "AI code evaluation, full-stack development, projects and education.",
+  "Full-stack projects, software development experience, technical skills and education.",
   "/resume",
 );
 export default function Resume() {
@@ -23,6 +23,7 @@ export default function Resume() {
       </nav>
       <header>
         <h1>Aman Kumar</h1>
+        <p>Full-stack developer · India · English · Open to remote projects</p>
 
         <div className="actions">
           <a href={"mailto:" + email}>{email}</a>
@@ -30,6 +31,25 @@ export default function Resume() {
           <a href={profiles.LinkedIn}>LinkedIn</a>
         </div>
       </header>
+      <h2>Projects</h2>
+      {Object.entries(projects)
+        .filter(([, project]) => project.live)
+        .map(([slug, p]) => (
+          <article key={slug}>
+            <div className="line">
+              <strong>{p.name}</strong>
+              <a href={p.live}>
+                {slug === "sahay" ? "Public overview" : "Live product"}
+              </a>
+              <a href={p.repo}>GitHub / {p.repo.split("/").pop()}</a>
+            </div>
+            <ul>
+              {p.contributions.map((text) => (
+                <li key={text}>{text}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
       <h2>Experience</h2>
       {experience.map((job) => (
         <article key={job.company}>
@@ -64,22 +84,6 @@ export default function Resume() {
         <strong>AI evaluation</strong> · Code review, debugging, regression
         testing, LLM response evaluation, coding agents
       </p>
-      <h2>Projects</h2>
-      {Object.entries(projects)
-        .filter(([, project]) => project.live)
-        .map(([slug, p]) => (
-          <article key={slug}>
-            <div className="line">
-              <Link href={"/projects/" + slug}>{p.name}</Link>
-              <a href={p.repo}>GitHub / {p.repo.split("/").pop()}</a>
-            </div>
-            <ul>
-              {p.contributions.map((text) => (
-                <li key={text}>{text}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
       <h2>Education</h2>
       <div className="line">
         <strong>B.Tech in Electrical Engineering</strong>

@@ -68,3 +68,34 @@ test("Skills has a separate navigation target and only two projects are listed",
   assert.equal((home.match(/class="feature /g) || []).length, 2);
   assert.doesNotMatch(home, /Authentication API|projects\/authentication/);
 });
+
+test("Service evidence and retry result are discoverable before leaving the homepage", async () => {
+  const home = await page("index");
+  assert.match(home, /href="#services"/);
+  assert.ok(home.indexOf('id="services"') > home.indexOf('id="work"'));
+  const proof = home.indexOf('href="/projects/riven#retry"');
+  assert.ok(proof > 0 && proof < home.indexOf("<picture"));
+  assert.match(home, /Copy email/);
+  assert.match(home, /View public overview/);
+});
+
+test("Case studies distinguish the recorded check from external delivery and offline claims", async () => {
+  const riven = await page("projects/riven");
+  assert.match(riven, /id="retry"/);
+  assert.match(riven, /expect\(a.id\).toBe\(b.id\)/);
+  assert.match(riven, /toHaveLength\(1\)/);
+  assert.match(riven, /actions\/runs\/50648274831\/job\/156283748524/);
+  const sahay = await page("projects/sahay");
+  assert.match(sahay, /id="sync"/);
+  assert.match(sahay, /does not merge/);
+  assert.match(sahay, /simulates SMS/);
+});
+
+test("Web résumé leads with projects and leaves telephone details in the download", async () => {
+  const resume = await page("resume");
+  assert.ok(resume.indexOf("<h2>Projects") < resume.indexOf("<h2>Experience"));
+  assert.match(resume, /Full-Stack Developer Intern/);
+  assert.match(resume, /Independent Contractor/);
+  assert.doesNotMatch(resume, /tel:|\+91\s*\d{10}|CGPA/i);
+  assert.match(resume, /href="\/aman-kumar.pdf"/);
+});

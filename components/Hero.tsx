@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 export default function Hero() {
   return (
     <header className="hero" id="top">
@@ -8,12 +8,10 @@ export default function Hero() {
         <strong>Aman Kumar</strong>
         <div>
           <a href="#work">Work</a>
+          <a href="#services">Services</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
           <a href="#about">About</a>
-          <a href="https://github.com/amnk11">
-            GitHub <ArrowUpRight />
-          </a>
         </div>
         <a href="#contact">
           Contact <ArrowDown />
@@ -29,8 +27,8 @@ export default function Hero() {
         </div>
         <div className="pitch">
           <p>
-            I built Riven for forms that adapt to each answer and Sahay for
-            clinics that need to record referrals offline.
+            I build web apps and SaaS MVPs for founders and teams. I also add
+            features, connect APIs and fix bugs in existing products.
           </p>
           <div className="actions">
             <a className="pill" href="#work">

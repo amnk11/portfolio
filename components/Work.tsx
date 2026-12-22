@@ -22,7 +22,13 @@ export function Actions({
       )}
       {p.live && (
         <a href={p.live}>
-          Visit {p.name} <ArrowUpRight />
+          {p.name === "Sahay" ? "View public overview" : "Visit Riven"}{" "}
+          <ArrowUpRight />
+        </a>
+      )}
+      {p.name === "Riven" && !slug && (
+        <a href="#retry">
+          Retry test <ArrowRight />
         </a>
       )}
       <a href={p.repo} aria-label={p.name + " on GitHub"}>
@@ -46,18 +52,18 @@ export default function Work() {
               <Actions project={p} slug={slug} />
             </div>
           </div>
-          <Product slug={slug} />
           {slug === "riven" && (
             <aside className="question">
               <p>
-                When someone presses Submit twice, what should the database
-                remember?
+                Two simultaneous submissions with the same attempt ID returned
+                one response ID and created one delivery record in the test.
               </p>
               <Link href="/projects/riven#retry">
-                How I handle retries <ArrowRight />
+                See the retry test <ArrowRight />
               </Link>
             </aside>
           )}
+          <Product slug={slug} />
         </article>
       ))}
     </section>

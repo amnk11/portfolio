@@ -422,12 +422,14 @@ section,
   align-items: center;
 }
 .question p {
-  font:
-    400 clamp(32px, 3.3vw, 55px)/1.1 var(--font-serif),
-    serif;
+  font-size: clamp(16px, 1.5vw, 22px);
   color: var(--ink);
-  max-width: 32ch;
-  letter-spacing: -0.018em;
+  max-width: 60ch;
+  line-height: 1.5;
+}
+.question {
+  border-left: 2px solid var(--mint);
+  padding-left: clamp(16px, 2vw, 32px);
 }
 .question a,
 .study section a,
@@ -614,8 +616,86 @@ dt {
 #about a {
   margin-top: 16px;
 }
+#services h2 {
+  margin-bottom: 32px;
+}
+#services article {
+  display: grid;
+  grid-template-columns: 30% 1fr 10rem;
+  align-items: baseline;
+  gap: 3%;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+#services h3,
+.brief h3,
+#retry h3 {
+  font-size: clamp(22px, 2vw, 31px);
+}
+#services a,
+#contact button {
+  color: var(--mint);
+  justify-self: end;
+}
+#contact button {
+  cursor: pointer;
+  min-height: 44px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+#contact button:hover,
+#services a:hover {
+  text-decoration: underline;
+}
+#contact [role="status"]:empty {
+  display: none;
+}
 #contact h2 {
-  font-size: 26px;
+  margin-bottom: 12px;
+}
+.brief {
+  display: grid;
+  margin-top: 36px;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin-bottom: 24px;
+}
+.brief > div:first-child p:first-child {
+  margin-top: 0;
+  color: var(--ink);
+  font-size: clamp(19px, 1.6vw, 25px);
+}
+.worker pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 16px;
+  font-size: 0.91rem;
+}
+#retry h3 {
+  margin: 30px 0 14px;
+}
+#retry .big {
+  margin-bottom: 18px;
+}
+#retry .big + p {
+  color: var(--mint);
+  margin-bottom: 10px;
+}
+@media (max-width: 760px) {
+  #services article,
+  .brief {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #services a {
+    justify-self: start;
+  }
+  #services article {
+    padding: 20px 0 12px;
+  }
+  .worker {
+    padding: 18px;
+  }
 }
 #contact p {
   margin: 18px 0;
@@ -766,8 +846,8 @@ footer strong {
 .line span {
   color: #bbc1c2;
 }
-.line a:first-child {
-  font-size: 21px;
+.resume article .line strong:first-child:not(:only-child) {
+  font-size: 1.05em;
 }
 .resume article + article {
   margin-top: 18px;
