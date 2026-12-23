@@ -39,7 +39,8 @@ function Flow({ title, steps }: { title: string; steps: [string, string][] }) {
 export function Riven() {
   return (
     <>
-      <Product slug="riven" />
+      <Product slug="riven" annotated />
+      <section className="walkthrough"><h2>Build the form, choose the path.</h2><p>Creators assemble fields, configure settings, and use the flow editor to direct respondents to relevant questions. The screenshot shows the actual editor with a local demo project inquiry.</p><div className="annotation-list"><div><strong><span className="annotation-key">A</span> Field library</strong><p>Reusable inputs for different answer types.</p></div><div><strong><span className="annotation-key">B</span> Form canvas</strong><p>Compose, reorder and configure questions.</p></div><div><strong><span className="annotation-key">C</span> Form settings</strong><p>Choose presentation mode and templates.</p></div></div></section>
       <Flow
         title="From answer to spreadsheet"
         steps={[
@@ -81,7 +82,8 @@ export function Riven() {
         </div>
       </section>
       <section id="retry">
-        <h2>One response, two requests</h2>
+        <p className="kind">Recorded integration test</p><h2>One response, two requests</h2>
+        <div className="test-result"><div><strong>2</strong><span>Concurrent requests</span></div><ArrowRight aria-hidden /><div><strong>1</strong><span>Response ID</span></div><div><strong>1</strong><span>Delivery record</span></div></div>
         <p>
           I built the submission API to recognize a retry after a lost
           confirmation. With one active Sheets integration, two concurrent calls
@@ -170,7 +172,7 @@ expect(await db.select().from(integrationDeliveriesTable).where(eq(integrationDe
       </section>
       <Product slug="riven" dashboard />
       <section className="prose">
-        <h2>Access and delivery history</h2>
+        <h2>Access, testing and next steps</h2>
         <p>
           The service checks that the signed-in user owns the form before
           returning results. Express uses the Better Auth session to identify
@@ -184,8 +186,11 @@ expect(await db.select().from(integrationDeliveriesTable).where(eq(integrationDe
           questions and concurrent writes.
         </p>
         <p>
-          I’d give creators a delivery history for each response and let them
-          retry just the destination that failed.
+          The recorded tests demonstrate particular database and validation scenarios, not a guarantee of all production behavior.
+        </p>
+        <h3>Current limitations and next steps</h3>
+        <p>
+          Exactly-once delivery to Google Sheets is not established. I’d give creators a delivery history for each response and let them retry just the destination that failed.
         </p>
       </section>
     </>
@@ -194,7 +199,8 @@ expect(await db.select().from(integrationDeliveriesTable).where(eq(integrationDe
 export function Sahay() {
   return (
     <>
-      <Product slug="sahay" />
+      <Product slug="sahay" annotated />
+      <section className="walkthrough"><h2>Make the handoff explicit.</h2><p>The referral review screen lets origin staff verify details before dispatch. A locally saved draft is not a referral acknowledged by another facility. Sahay is a team prototype, not a clinically validated deployment.</p><div className="annotation-list"><div><strong><span className="annotation-key">A</span> Review</strong><p>Protocol, urgency and referral destination.</p></div><div><strong><span className="annotation-key">B</span> Dispatch</strong><p>Create the handoff for downstream processing.</p></div><div><strong><span className="annotation-key">C</span> My Referrals</strong><p>Return to the referral list to track the handoff.</p></div></div></section>
       <Flow
         title="The referral journey"
         steps={[

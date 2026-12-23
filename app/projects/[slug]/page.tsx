@@ -1,5 +1,6 @@
 import { Riven, Sahay } from "@/components/Studies";
 import Link from "next/link";
+import SiteNav from "@/components/SiteNav";
 import { projects } from "@/config/portfolio";
 
 import { Actions } from "@/components/Work";
@@ -25,12 +26,14 @@ export default async function Study({ params }: Props) {
   const p = projects[slug];
   if (!p) notFound();
   return (
-    <main className="wrap study" id="main">
+    <>
+    <SiteNav />
+    <main className={`wrap study study-${slug}`} id="main">
       <nav aria-label="Project navigation">
         <Link href="/#work">
           <ArrowLeft /> Selected work
         </Link>
-        <Link href="/#contact">Contact Aman</Link>
+        <Link href="/#contact">Discuss a project</Link>
       </nav>
       <header>
         <div>
@@ -40,6 +43,7 @@ export default async function Study({ params }: Props) {
         </div>
         <div>
           <p className="big">{p.lead}</p>
+          <p className="study-role"><strong>My role:</strong> {slug === "riven" ? "Full-stack product development" : "Team contributor — local persistence and synchronization"}</p>
           <Actions project={p} />
         </div>
       </header>
@@ -48,8 +52,9 @@ export default async function Study({ params }: Props) {
         <Link href={slug === "riven" ? "/projects/sahay" : "/projects/riven"}>
           Next study · {slug === "riven" ? "Sahay" : "Riven"} →
         </Link>
-        <Link href="/#contact">Contact Aman</Link>
+        <Link href="/#contact">Discuss a project</Link>
       </nav>
     </main>
+    </>
   );
 }

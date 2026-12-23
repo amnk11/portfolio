@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteNav from "@/components/SiteNav";
 import {
   projects,
   experience,
@@ -14,10 +15,12 @@ export const metadata = metadataFor(
 );
 export default function Resume() {
   return (
+    <>
+    <SiteNav />
     <main className="wrap resume" id="main">
       <nav>
         <Link href="/">← Portfolio</Link>
-        <a href={resumePdf} download="aman-resume.pdf">
+        <a className="primary" href={resumePdf} download="aman-resume.pdf">
           Download PDF ↓
         </a>
       </nav>
@@ -86,5 +89,6 @@ export default function Resume() {
       </div>
       <p>Purnea College of Engineering · Purnia, Bihar</p>
     </main>
+    </>
   );
 }

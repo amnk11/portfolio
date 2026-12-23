@@ -44,21 +44,26 @@ export default function Product({
   slug,
   dashboard = false,
   compact = false,
+  annotated = false,
 }: {
   slug: string;
   dashboard?: boolean;
   compact?: boolean;
+  annotated?: boolean;
 }) {
   if (slug !== "riven" && slug !== "sahay") return null;
 
   const pair = captures[slug];
+  const markers = slug === "riven"
+    ? [{ label: "A", x: "30%", y: "12%" }, { label: "B", x: "58%", y: "22%" }, { label: "C", x: "86%", y: "17%" }]
+    : [{ label: "A", x: "39%", y: "24%" }, { label: "B", x: "71%", y: "87%" }, { label: "C", x: "13%", y: "14%" }];
   const { desktop, mobile, title, alt } = dashboard
     ? pair.dashboard
     : pair.primary;
   const { props: wide } = getImageProps({
     src: desktop,
-    loading: compact || dashboard ? "lazy" : "eager",
-    fetchPriority: compact || dashboard ? "auto" : "high",
+    loading: !compact && !dashboard ? "eager" : "lazy",
+    fetchPriority: !compact && !dashboard ? "high" : "auto",
     alt,
     sizes: compact
       ? "(max-width: 1050px) 90vw, (max-width:1440px) 55vw, 820px"
@@ -70,7 +75,7 @@ export default function Product({
     sizes: "(max-width: 440px) 90vw, 400px",
   });
   return (
-    <figure className={dashboard ? "dashboard" : slug}>
+    <figure className={`product-figure ${dashboard ? "dashboard" : slug}`}>
       <Gallery
         start={dashboard ? 1 : 0}
         slides={[pair.primary, pair.dashboard]}
@@ -85,6 +90,13 @@ export default function Product({
           />
           <img {...wide} alt={alt} />
         </picture>
+        {annotated && (
+          <div className="annotation-overlay" aria-hidden="true">
+            {markers.map((marker) => (
+              <span key={marker.label} style={{ left: marker.x, top: marker.y }}>{marker.label}</span>
+            ))}
+          </div>
+        )}
       </Gallery>
       <figcaption>{title} · Local demo data</figcaption>
     </figure>

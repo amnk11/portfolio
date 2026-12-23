@@ -24,10 +24,10 @@ export function metadataFor(
 ): Metadata {
   const url = site + path;
   const image = {
-    url: site + "/share.jpg",
+    url: site + "/opengraph-image",
     width: 1200,
     height: 630,
-    alt: "Aman Kumar, full-stack developer in India. Mountain studio above the clouds.",
+    alt: "Aman Kumar — full-stack development for ambitious web products.",
   };
   return {
     metadataBase: new URL(site),

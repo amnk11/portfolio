@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test tests/portfolio.test.mjs",
+    "test:browser": "node scripts/browser-qa.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.31.0",
