@@ -14,14 +14,18 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const p = projects[slug];
   if (!p) notFound();
-  return metadataFor(p.name + " | Aman Kumar", p.intro, "/projects/" + slug);
+  return metadataFor(
+    p.name + " — " + p.kind.split(" · ")[0] + " | Aman Kumar",
+    p.intro,
+    "/projects/" + slug,
+  );
 }
 export default async function Study({ params }: Props) {
   const { slug } = await params;
   const p = projects[slug];
   if (!p) notFound();
   return (
-    <main className="wrap study">
+    <main className="wrap study" id="main">
       <nav aria-label="Project navigation">
         <Link href="/#work">
           <ArrowLeft /> Selected work
@@ -29,14 +33,20 @@ export default async function Study({ params }: Props) {
         <Link href="/#contact">Contact Aman</Link>
       </nav>
       <header>
-        <h1>{p.name}</h1>
-        <p className="big">{p.lead}</p>
-        <Actions project={p} />
+        <div>
+          <p className="kind">{p.kind}</p>
+          <h1>{p.name}</h1>
+          <p className="stack">{p.stack}</p>
+        </div>
+        <div>
+          <p className="big">{p.lead}</p>
+          <Actions project={p} />
+        </div>
       </header>
       {slug === "riven" ? <Riven /> : <Sahay />}
       <nav aria-label="After the case study">
-        <Link href="/#work">
-          <ArrowLeft /> All projects
+        <Link href={slug === "riven" ? "/projects/sahay" : "/projects/riven"}>
+          Next study · {slug === "riven" ? "Sahay" : "Riven"} →
         </Link>
         <Link href="/#contact">Contact Aman</Link>
       </nav>

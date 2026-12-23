@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, source } from "@/config/portfolio";
 import Product from "./Product";
 import Transitions from "./Transitions";
@@ -20,13 +20,44 @@ function reference(slug: string) {
 }
 const Form = reference("riven"),
   Care = reference("sahay");
+function Flow({ title, steps }: { title: string; steps: [string, string][] }) {
+  return (
+    <section className="flow">
+      <h2>{title}</h2>
+      <ol>
+        {steps.map(([name, description], i) => (
+          <li key={name}>
+            <strong>{name}</strong>
+            <p>{description}</p>
+            {i < steps.length - 1 && <ArrowRight aria-hidden />}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
 export function Riven() {
   return (
     <>
       <Product slug="riven" />
+      <Flow
+        title="From answer to spreadsheet"
+        steps={[
+          ["Next.js", "The respondent follows a path through the form."],
+          ["Express + tRPC", "The API checks the answers against that path."],
+          [
+            "PostgreSQL",
+            "Drizzle stores the response and delivery record together.",
+          ],
+          [
+            "pg-boss worker",
+            "A separate process sends queued data to Google Sheets.",
+          ],
+        ]}
+      />
       <section className="columns">
         <div>
-          <h2>Drawing the route</h2>
+          <h2>Visual editing</h2>
           <p>
             I built a drag-and-drop editor and a flow canvas. A designer can
             reorder fields, connect questions and see whether edits are still
@@ -38,7 +69,7 @@ export function Riven() {
           </Form>
         </div>
         <div>
-          <h2>Checking the answers</h2>
+          <h2>Server validation</h2>
           <p>
             The submission service loads fields in order, removes hidden
             questions and follows forward jumps in conversational mode. Only
@@ -51,65 +82,60 @@ export function Riven() {
       </section>
       <section id="retry">
         <h2>One response, two requests</h2>
-        <p className="big">
-          A customer finishes a form and the browser times out. Can it try again
-          without queuing the same answer twice?
-        </p>
-        <p>Self-directed delivery example · Riven</p>
         <p>
-          My acceptance check is simple. With one active Google Sheets
-          integration, submit the same completed form twice at once. Both calls
-          should return the same response ID and leave one delivery record.
+          I built the submission API to recognize a retry after a lost
+          confirmation. With one active Sheets integration, two concurrent calls
+          using the same form and attempt ID returned one response ID and
+          created one delivery record.
         </p>
-        <ol className="timeline">
-          <li>
-            <strong>First request</strong>
-            <p>
-              The typed tRPC endpoint on Express receives answers and an attempt
-              ID. The service checks that the form is published and locks the
-              form and attempt pair in PostgreSQL.
-            </p>
-          </li>
-          <li>
-            <strong>Database commit</strong>
-            <p>
-              Drizzle saves the response and a delivery record for each active
-              integration in one transaction. The same transaction checks
-              uploaded files against their form and field before claiming them.
-            </p>
-          </li>
-          <li>
-            <strong>Retry with the same ID</strong>
-            <p>
-              The second request waits for the lock if necessary, finds the
-              existing response and returns its ID. This protection depends on
-              the client reusing the attempt ID.
-            </p>
-          </li>
-        </ol>
-        <div className="worker">
-          <strong>
-            Verified result · One response ID, one queued delivery
-          </strong>
+        <p>
+          This checks the database transaction. A new attempt ID starts a new
+          submission, and the test doesn’t establish exactly-once delivery to
+          Google Sheets.
+        </p>
+        <details>
+          <summary>Transaction and retry sequence</summary>
+          <ol className="timeline">
+            <li>
+              <strong>First request</strong>
+              <p>
+                The typed tRPC endpoint on Express receives answers and an
+                attempt ID. The service checks that the form is published and
+                locks the form and attempt pair in PostgreSQL.
+              </p>
+            </li>
+            <li>
+              <strong>Database commit</strong>
+              <p>
+                Drizzle saves the response and a delivery record for each active
+                integration in one transaction. The same transaction checks
+                uploaded files against their form and field before claiming
+                them.
+              </p>
+            </li>
+            <li>
+              <strong>Retry with the same ID</strong>
+              <p>
+                The second request waits for the lock if necessary, finds the
+                existing response and returns its ID. This protection depends on
+                the client reusing the attempt ID.
+              </p>
+            </li>
+          </ol>
+        </details>
+        <details>
+          <summary>Inspect the two assertions</summary>
           <p>
-            The test passed with two concurrent requests. A new attempt ID
-            counts as a new submission. The test doesn’t establish how many rows
-            reach an external spreadsheet.
+            Excerpt from the integration test at revision 3f568c3. This page
+            displays the recorded check and makes no calls to Riven.
           </p>
-          <details>
-            <summary>Inspect the two assertions</summary>
-            <p>
-              Excerpt from the integration test at revision 3f568c3. This page
-              displays the recorded check and makes no calls to Riven.
-            </p>
-            <pre>
-              <code>{`const [a,b]=await Promise.all([service.submitForm(input),service.submitForm(input)]);
+          <pre>
+            <code>{`const [a,b]=await Promise.all([service.submitForm(input),service.submitForm(input)]);
 expect(a.id).toBe(b.id);
 submissionId=a.id;
 expect(await db.select().from(integrationDeliveriesTable).where(eq(integrationDeliveriesTable.formSubmissionId,a.id))).toHaveLength(1);`}</code>
-            </pre>
-          </details>
-        </div>
+          </pre>
+        </details>
         <div className="sources">
           <a
             href={
@@ -126,12 +152,11 @@ expect(await db.select().from(integrationDeliveriesTable).where(eq(integrationDe
             Inspect the transaction
           </Form>
         </div>
-        <h3>What happens if Sheets is unavailable?</h3>
+        <h3>Background delivery</h3>
         <p>
-          A pg-boss worker handles delivery separately. It can retry temporary
-          failures while the saved form stays available. For handover, keep the
-          same attempt ID on retries, run the worker alongside the API and check
-          the delivery status before resending anything.
+          I built a worker that retries temporary failures independently of the
+          form. A creator can still review the saved response while delivery is
+          pending.
         </p>
         <div className="sources">
           <Form path="packages/services/integrations/engine.ts">
@@ -145,7 +170,7 @@ expect(await db.select().from(integrationDeliveriesTable).where(eq(integrationDe
       </section>
       <Product slug="riven" dashboard />
       <section className="prose">
-        <h2>Who can see a response?</h2>
+        <h2>Access and delivery history</h2>
         <p>
           The service checks that the signed-in user owns the form before
           returning results. Express uses the Better Auth session to identify
@@ -169,8 +194,28 @@ expect(await db.select().from(integrationDeliveriesTable).where(eq(integrationDe
 export function Sahay() {
   return (
     <>
+      <Product slug="sahay" />
+      <Flow
+        title="The referral journey"
+        steps={[
+          ["Saved locally", "A draft and a queued change share a mutation ID."],
+          ["Back online", "The browser batches pending changes for the API."],
+          [
+            "Synced",
+            "The server confirms the write. Staff may still need to act.",
+          ],
+          [
+            "Acknowledged",
+            "A receiving staff member confirms receipt. Acceptance is a separate decision.",
+          ],
+        ]}
+      />
       <section className="sync" id="sync">
-        <h2>From the phone to the facility</h2>
+        <h2>Offline capture and sync</h2>
+        <p>
+          On the team, I worked on local persistence and synchronization. The
+          referral workflow remains independent of network status.
+        </p>
         <div className="columns">
           <div>
             <h3>Saved on the device</h3>
@@ -194,33 +239,36 @@ export function Sahay() {
             </Care>
           </div>
         </div>
-        <h3>What comes back to the phone?</h3>
-        <dl>
-          <div>
-            <dt>Applied or duplicate</dt>
-            <dd>
-              The server has the record. The receiving team may still need to
-              act.
-            </dd>
-          </div>
-          <div>
-            <dt>Conflict</dt>
-            <dd>
-              The app flags conflicting changes for review. It does not merge
-              them.
-            </dd>
-          </div>
-          <div>
-            <dt>Rejected</dt>
-            <dd>The phone marks the rejected change as failed.</dd>
-          </div>
-          <div>
-            <dt>Network failure</dt>
-            <dd>
-              Each failure delays the next eligible attempt. Retries are capped.
-            </dd>
-          </div>
-        </dl>
+        <details>
+          <summary>Sync results, conflicts and retries</summary>
+          <dl>
+            <div>
+              <dt>Applied or duplicate</dt>
+              <dd>
+                The server has the record. The receiving team may still need to
+                act.
+              </dd>
+            </div>
+            <div>
+              <dt>Conflict</dt>
+              <dd>
+                The app flags conflicting changes for review. It does not merge
+                them.
+              </dd>
+            </div>
+            <div>
+              <dt>Rejected</dt>
+              <dd>The phone marks the rejected change as failed.</dd>
+            </div>
+            <div>
+              <dt>Network failure</dt>
+              <dd>
+                Each failure delays the next eligible attempt. Retries are
+                capped.
+              </dd>
+            </div>
+          </dl>
+        </details>
         <div className="sources">
           <Care path="apps/web/lib/offline/sync-engine.ts">Sync engine</Care>
           <Care path="apps/web/lib/offline/sync-engine.test.ts">
@@ -228,9 +276,8 @@ export function Sahay() {
           </Care>
         </div>
       </section>
-      <Product slug="sahay" />
       <section className="prose">
-        <h2>Who has the referral?</h2>
+        <h2>Roles and handoffs</h2>
         <p>
           Origin staff create referrals. Destination staff handle receiving
           actions. The standard routes check roles, while the batch endpoint
@@ -259,7 +306,7 @@ export function Sahay() {
       </section>
       <Product slug="sahay" dashboard />
       <section className="prose">
-        <h2>Dispatched, still waiting</h2>
+        <h2>Prototype limits</h2>
         <p>
           The dashboard shows a dispatched referral. The receiving facility has
           yet to acknowledge it. The worker simulates SMS delivery, so an outbox

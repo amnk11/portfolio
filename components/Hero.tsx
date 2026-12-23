@@ -1,43 +1,74 @@
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Asterisk } from "lucide-react";
+import { profiles } from "@/config/portfolio";
+
+export function Profiles() {
+  return (
+    <>
+      {Object.entries(profiles).map(([label, href]) => (
+        <a key={label} href={href}>
+          {label}
+          <ArrowUpRight />
+        </a>
+      ))}
+    </>
+  );
+}
 export default function Hero() {
   return (
-    <header className="hero" id="top">
-      <Image fill preload sizes="100vw" src="/hero_banner.jpg" alt="" />
-      <nav aria-label="Main">
-        <strong>Aman Kumar</strong>
-        <div>
-          <a href="#work">Work</a>
-          <a href="#services">Services</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#about">About</a>
+    <>
+      <nav aria-label="Main" className="mainNav">
+        <div className="wrap">
+          <a className="brand" href="#top" aria-label="amnk.tech home">
+            <Asterisk strokeWidth={3} />
+            amnk.tech
+          </a>
+          <div className="sections">
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#about">About</a>
+          </div>
+          <a href="#contact">
+            Contact <ArrowDown />
+          </a>
         </div>
-        <a href="#contact">
-          Contact <ArrowDown />
-        </a>
       </nav>
-      <div className="heroBody">
-        <div>
-          <p className="label">Full-stack developer</p>
-          <h1>
-            Aman<i aria-hidden="true">*</i>
-            <span className="sr-only"> Kumar</span>
-          </h1>
+      <header className="hero">
+        <div className="landscape">
+          <Image
+            fill
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width:760px) 100vw, 74vw"
+            src="/hero_banner.jpg"
+            alt=""
+          />
         </div>
-        <div className="pitch">
-          <p>
-            I build web apps and SaaS MVPs for founders and teams. I also add
-            features, connect APIs and fix bugs in existing products.
+        <div className="wrap">
+          <p className="role">
+            Full-stack developer <span> / </span> India
+          </p>
+          <h1>
+            Aman <em>Kumar</em>
+          </h1>
+          <p className="pitch">
+            I build web apps with React, TypeScript and Node.js, from the first
+            screen to the API behind it.
           </p>
           <div className="actions">
-            <a className="pill" href="#work">
-              Explore work <ArrowDown />
+            <a className="primary" href="#work">
+              View work <ArrowDown />
             </a>
-            <a href="/resume">View résumé</a>
+            <a href="/resume">
+              Résumé <ArrowUpRight />
+            </a>
+          </div>
+          <div className="profiles">
+            <Profiles />
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

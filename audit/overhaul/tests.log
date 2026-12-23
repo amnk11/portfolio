@@ -1,0 +1,20 @@
+$ eslint
+lint passed
+tsc passed
+✔ Work comes first and every section link has a target (2.225209ms)
+✔ riven has direct source access and a canonical case study (0.8115ms)
+✔ sahay has direct source access and a canonical case study (0.413958ms)
+✔ Project links precede both previews and images no longer navigate to files (0.376042ms)
+✔ Skills has a separate navigation target and only two projects are listed (0.434125ms)
+✔ Full name is visible and implementation detail stays in the study (0.373542ms)
+✔ All pages use the production domain and the homepage identifies the developer (0.793208ms)
+✔ Case studies distinguish the recorded check from external delivery and offline claims (0.306208ms)
+✔ Web résumé leads with projects and leaves telephone details in the download (0.295833ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37.0675

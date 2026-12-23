@@ -43,9 +43,11 @@ const captures = {
 export default function Product({
   slug,
   dashboard = false,
+  compact = false,
 }: {
   slug: string;
   dashboard?: boolean;
+  compact?: boolean;
 }) {
   if (slug !== "riven" && slug !== "sahay") return null;
 
@@ -55,16 +57,17 @@ export default function Product({
     : pair.primary;
   const { props: wide } = getImageProps({
     src: desktop,
+    loading: compact || dashboard ? "lazy" : "eager",
+    fetchPriority: compact || dashboard ? "auto" : "high",
     alt,
-    sizes:
-      slug === "sahay"
-        ? "(max-width: 1000px) 90vw, 850px"
-        : "(max-width: 1440px) 85vw, 1250px",
+    sizes: compact
+      ? "(max-width: 1050px) 90vw, (max-width:1440px) 55vw, 820px"
+      : "(max-width: 1250px) 90vw, 1080px",
   });
   const { props: phone } = getImageProps({
     src: mobile,
     alt,
-    sizes: "(max-width: 440px) 90vw, 390px",
+    sizes: "(max-width: 440px) 90vw, 400px",
   });
   return (
     <figure className={dashboard ? "dashboard" : slug}>

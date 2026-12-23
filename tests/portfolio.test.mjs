@@ -35,9 +35,7 @@ for (const [slug, repo, live] of [
       }
       assert.ok(
         study.includes(
-          'rel="canonical" href="https://amnk11.vercel.app/projects/' +
-            slug +
-            '"',
+          'rel="canonical" href="https://www.amnk.tech/projects/' + slug + '"',
         ),
       );
       assert.equal((study.match(/<h1[ >]/g) || []).length, 1);
@@ -64,21 +62,47 @@ test("Project links precede both previews and images no longer navigate to files
 test("Skills has a separate navigation target and only two projects are listed", async () => {
   const home = await page("index");
   assert.match(home, /href="#skills">Skills<\/a>/);
-  assert.match(home, /<section id="skills"><h2>Skills<\/h2>/);
+  assert.match(home, /<section id="skills"[^>]*><h2>Skills<\/h2>/);
   assert.equal((home.match(/class="feature /g) || []).length, 2);
   assert.doesNotMatch(home, /Authentication API|projects\/authentication/);
 });
 
-test("Service evidence and retry result are discoverable before leaving the homepage", async () => {
+test("Full name is visible and implementation detail stays in the study", async () => {
   const home = await page("index");
-  assert.match(home, /href="#services"/);
-  assert.ok(home.indexOf('id="services"') > home.indexOf('id="work"'));
-  const proof = home.indexOf('href="/projects/riven#retry"');
-  assert.ok(proof > 0 && proof < home.indexOf("<picture"));
+  assert.match(home, /<h1>Aman <em>Kumar<\/em><\/h1>/);
+  assert.doesNotMatch(
+    home,
+    /attempt ID|database lock|projects\/riven#retry|How I’d start|What I can build/,
+  );
   assert.match(home, /Copy email/);
   assert.match(home, /View public overview/);
 });
-
+test("All pages use the production domain and the homepage identifies the developer", async () => {
+  const titles = new Set();
+  for (const route of ["index", "projects/riven", "projects/sahay", "resume"]) {
+    const html = await page(route);
+    const url = "https://www.amnk.tech/" + (route === "index" ? "" : route);
+    assert.equal(
+      new URL(html.match(/rel="canonical" href="([^"]+)"/)[1]).href,
+      url,
+    );
+    assert.equal(
+      new URL(html.match(/property="og:url" content="([^"]+)"/)[1]).href,
+      url,
+    );
+    assert.ok(html.includes("https://www.amnk.tech/share.jpg"));
+    titles.add(html.match(/<title>(.*?)<\/title>/)[1]);
+    if (route === "index") {
+      const data = JSON.parse(
+        html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1],
+      );
+      assert.equal(data["@type"], "ProfilePage");
+      assert.equal(data.mainEntity["@type"], "Person");
+      assert.equal(data.mainEntity.name, "Aman Kumar");
+    }
+  }
+  assert.equal(titles.size, 4);
+});
 test("Case studies distinguish the recorded check from external delivery and offline claims", async () => {
   const riven = await page("projects/riven");
   assert.match(riven, /id="retry"/);

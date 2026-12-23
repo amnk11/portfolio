@@ -6,7 +6,7 @@ import {
   email,
   profiles,
 } from "@/config/portfolio";
-import { metadataFor } from "@/config/meta";
+import { site, metadataFor } from "@/config/meta";
 export const metadata = metadataFor(
   "Résumé | Aman Kumar",
   "Full-stack projects, software development experience, technical skills and education.",
@@ -14,7 +14,7 @@ export const metadata = metadataFor(
 );
 export default function Resume() {
   return (
-    <main className="wrap resume">
+    <main className="wrap resume" id="main">
       <nav>
         <Link href="/">← Portfolio</Link>
         <a href={resumePdf} download="aman-resume.pdf">
@@ -23,33 +23,32 @@ export default function Resume() {
       </nav>
       <header>
         <h1>Aman Kumar</h1>
-        <p>Full-stack developer · India · English · Open to remote projects</p>
+        <p>Full-stack developer · India</p>
 
         <div className="actions">
           <a href={"mailto:" + email}>{email}</a>
+          <a href={site + "/"}>www.amnk.tech</a>
           <a href={profiles.GitHub}>github.com/amnk11</a>
           <a href={profiles.LinkedIn}>LinkedIn</a>
         </div>
       </header>
       <h2>Projects</h2>
-      {Object.entries(projects)
-        .filter(([, project]) => project.live)
-        .map(([slug, p]) => (
-          <article key={slug}>
-            <div className="line">
-              <strong>{p.name}</strong>
-              <a href={p.live}>
-                {slug === "sahay" ? "Public overview" : "Live product"}
-              </a>
-              <a href={p.repo}>GitHub / {p.repo.split("/").pop()}</a>
-            </div>
-            <ul>
-              {p.contributions.map((text) => (
-                <li key={text}>{text}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
+      {Object.entries(projects).map(([slug, p]) => (
+        <article key={slug}>
+          <div className="line">
+            <Link href={"/projects/" + slug}>{p.name}</Link>
+            <a href={p.live}>
+              {slug === "sahay" ? "Public overview" : "Live product"}
+            </a>
+            <a href={p.repo}>GitHub / {p.repo.split("/").pop()}</a>
+          </div>
+          <ul>
+            {p.contributions.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
       <h2>Experience</h2>
       {experience.map((job) => (
         <article key={job.company}>
@@ -79,10 +78,6 @@ export default function Resume() {
       <p>
         <strong>Testing and tools</strong> · Vitest, Playwright, Git, Docker,
         Linux, GitHub Actions, pnpm, Turborepo
-      </p>
-      <p>
-        <strong>AI evaluation</strong> · Code review, debugging, regression
-        testing, LLM response evaluation, coding agents
       </p>
       <h2>Education</h2>
       <div className="line">

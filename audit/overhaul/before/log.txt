@@ -1,0 +1,13 @@
+home 390 200 [ 0, 7996, 'Aman*\nKumar' ]
+riven 390 200 [ 0, 5419, 'Riven' ]
+sahay 390 200 [ 0, 4816, 'Sahay' ]
+resume 390 200 [ 0, 2353, 'Aman Kumar' ]
+home 768 200 [ 0, 6019, 'Aman*\nKumar' ]
+riven 768 200 [ 0, 3648, 'Riven' ]
+sahay 768 200 [ 0, 3251, 'Sahay' ]
+resume 768 200 [ 0, 1585, 'Aman Kumar' ]
+home 1440 200 [ 0, 6278, 'Aman*\nKumar' ]
+riven 1440 200 [ 0, 4451, 'Riven' ]
+sahay 1440 200 [ 0, 3787, 'Sahay' ]
+resume 1440 200 [ 0, 1453, 'Aman Kumar' ]
+https://www.amnk.tech/ Aman Kumar | Full-Stack Developer https://amnk11.vercel.app

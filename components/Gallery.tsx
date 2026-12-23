@@ -24,10 +24,14 @@ export default function Gallery({
   const [index, setIndex] = useState(start);
   const [mobile, setMobile] = useState(false);
   const [zoom, setZoom] = useState(1);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">(
+    "loading",
+  );
   const [active, setActive] = useState(false);
   const slide = slides[index],
     image = mobile ? slide.mobile : slide.desktop;
   function open() {
+    setStatus("loading");
     setIndex(start);
     setMobile(matchMedia("(max-width:760px)").matches);
     setZoom(1);
@@ -50,6 +54,7 @@ export default function Gallery({
     );
   }
   function change() {
+    setStatus("loading");
     setIndex(1 - index);
     setZoom(1);
   }
@@ -107,6 +112,7 @@ export default function Gallery({
         {active && (
           <div
             className="stage"
+            data-status={status}
             ref={stage}
             tabIndex={0}
             role="region"
@@ -127,7 +133,17 @@ export default function Gallery({
               drag.current = { x: e.clientX, y: e.clientY };
             }}
           >
+            {status !== "ready" && (
+              <span className="loading" role="status">
+                {status === "error"
+                  ? "Image unavailable. Try another view."
+                  : "Loading " + slide.title + "…"}
+              </span>
+            )}
             <Image
+              placeholder="blur"
+              onLoad={() => setStatus("ready")}
+              onError={() => setStatus("error")}
               key={image.src}
               src={image}
               alt={slide.alt}
@@ -174,6 +190,7 @@ export default function Gallery({
           </button>
           <button
             onClick={() => {
+              setStatus("loading");
               setMobile(!mobile);
               setZoom(1);
             }}

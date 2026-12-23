@@ -6,7 +6,6 @@ const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 const instrumentSerif = Instrument_Serif({
@@ -14,7 +13,7 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   display: "swap",
   weight: ["400"],
-  style: ["normal", "italic"],
+  style: "italic",
 });
 
 export const metadata = metadataFor(
@@ -32,7 +31,12 @@ export default function RootLayout({
       lang="en"
       className={plusJakarta.variable + " " + instrumentSerif.variable}
     >
-      <body>{children}</body>
+      <body id="top">
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

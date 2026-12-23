@@ -1,0 +1,147 @@
+{
+  "mode": "riven",
+  "fetchTime": "2026-12-22T14:33:16.998Z",
+  "lighthouseVersion": "13.9.1",
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "first-contentful-paint": 753.0636999999999,
+    "largest-contentful-paint": 1353.0637000000002,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "speed-index": 753.0636999999999,
+    "total-byte-weight": 266551
+  },
+  "warnings": [],
+  "diagnostics": [
+    [
+      "unused-javascript",
+      "Est savings of 51 KiB"
+    ],
+    [
+      "legacy-javascript-insight",
+      "Est savings of 12 KiB"
+    ],
+    [
+      "network-dependency-tree-insight",
+      null
+    ],
+    [
+      "render-blocking-insight",
+      "Est savings of 150 ms"
+    ]
+  ]
+}
+{
+  "mode": "sahay",
+  "fetchTime": "2026-12-22T14:33:22.166Z",
+  "lighthouseVersion": "13.9.1",
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "first-contentful-paint": 752.8796,
+    "largest-contentful-paint": 1752.5994999999998,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "speed-index": 752.8796,
+    "total-byte-weight": 263714
+  },
+  "warnings": [],
+  "diagnostics": [
+    [
+      "unused-javascript",
+      "Est savings of 51 KiB"
+    ],
+    [
+      "legacy-javascript-insight",
+      "Est savings of 12 KiB"
+    ],
+    [
+      "network-dependency-tree-insight",
+      null
+    ],
+    [
+      "render-blocking-insight",
+      "Est savings of 150 ms"
+    ]
+  ]
+}
+{
+  "mode": "resume",
+  "fetchTime": "2026-12-22T14:33:27.308Z",
+  "lighthouseVersion": "13.9.1",
+  "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "formFactor": "mobile",
+  "throttlingMethod": "simulate",
+  "throttling": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "metrics": {
+    "first-contentful-paint": 752.2977000000001,
+    "largest-contentful-paint": 752.2977000000001,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "speed-index": 752.2977000000001,
+    "total-byte-weight": 226266
+  },
+  "warnings": [],
+  "diagnostics": [
+    [
+      "unused-javascript",
+      "Est savings of 51 KiB"
+    ],
+    [
+      "legacy-javascript-insight",
+      "Est savings of 12 KiB"
+    ],
+    [
+      "network-dependency-tree-insight",
+      null
+    ],
+    [
+      "render-blocking-insight",
+      "Est savings of 150 ms"
+    ]
+  ]
+}

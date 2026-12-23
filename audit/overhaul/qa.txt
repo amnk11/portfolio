@@ -1,0 +1,64 @@
+320 / Aman Kumar | Full-Stack Developer
+axe []
+320 /projects/riven Riven — Form builder | Aman Kumar
+axe []
+axe []
+320 /projects/sahay Sahay — Healthcare referrals | Aman Kumar
+axe []
+axe []
+320 /resume Résumé | Aman Kumar
+axe []
+390 / Aman Kumar | Full-Stack Developer
+axe []
+axe []
+axe []
+390 /projects/riven Riven — Form builder | Aman Kumar
+axe []
+axe []
+390 /projects/sahay Sahay — Healthcare referrals | Aman Kumar
+axe []
+axe []
+390 /resume Résumé | Aman Kumar
+axe []
+768 / Aman Kumar | Full-Stack Developer
+axe []
+768 /projects/riven Riven — Form builder | Aman Kumar
+axe []
+axe []
+768 /projects/sahay Sahay — Healthcare referrals | Aman Kumar
+axe []
+axe []
+768 /resume Résumé | Aman Kumar
+axe []
+1440 / Aman Kumar | Full-Stack Developer
+axe []
+1440 /projects/riven Riven — Form builder | Aman Kumar
+axe []
+axe []
+1440 /projects/sahay Sahay — Healthcare referrals | Aman Kumar
+axe []
+axe []
+1440 /resume Résumé | Aman Kumar
+axe []
+User-Agent: *
+Allow: /
+
+Sitemap: https://www.amnk.tech/sitemap.xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url>
+<loc>https://www.amnk.tech/</loc>
+</url>
+<url>
+<loc>https://www.amnk.tech/resume</loc>
+</url>
+<url>
+<loc>https://www.amnk.tech/projects/riven</loc>
+</url>
+<url>
+<loc>https://www.amnk.tech/projects/sahay</loc>
+</url>
+</urlset>
+
+links 41 errors []
